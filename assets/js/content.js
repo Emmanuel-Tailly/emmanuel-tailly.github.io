@@ -29,7 +29,7 @@ window.SITE = {
   liens: {
     email: "noeminemmanuel@gmail.com",
     linkedin: "https://www.linkedin.com/in/tailly",
-    github: "https://github.com/tailly"
+    github: "https://github.com/emmanuel-tailly"
   },
 
   /* ---------- A propos ---------- */
