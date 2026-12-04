@@ -25,6 +25,8 @@
   var STATUT = { "termine": "Terminé", "en-cours": "En cours", "a-venir": "À venir" };
   function badge(statut) { return '<span class="statut ' + esc(statut) + '">' + (STATUT[statut] || "") + "</span>"; }
   document.documentElement.classList.add("js");
+  /* Indique si la transition entre pages a bien eu lieu (diagnostic : <html data-transition="oui">) */
+  window.addEventListener("pagereveal", function (e) { document.documentElement.dataset.transition = e.viewTransition ? "oui" : "non"; });
   function vtNom(prefixe, id) { return prefixe + "-" + String(id).replace(/[^a-z0-9-]/gi, ""); }
 
   /* Fondu de secours pour les navigateurs sans transitions entre pages (Firefox) */

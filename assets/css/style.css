@@ -200,11 +200,11 @@ form input:focus, form textarea:focus { border-color: var(--violet); outline: no
     les autres navigateurs ont un fondu de secours en JavaScript)
    ========================================================== */
 @view-transition { navigation: auto; }
-::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-::view-transition-old(root) { animation: vt-sortie .22s ease both; }
-::view-transition-new(root) { animation: vt-entree .4s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root) { animation: vt-sortie .3s ease both; }
+::view-transition-new(root) { animation: vt-entree .55s cubic-bezier(.2, .8, .2, 1) .05s both; }
 @keyframes vt-sortie { to { opacity: 0; } }
-@keyframes vt-entree { from { opacity: 0; transform: translateY(14px); } }
+@keyframes vt-entree { from { opacity: 0; transform: translateY(24px); } }
 
 /* Fondu de secours */
 html.fondu-secours body { animation: vt-entree .4s cubic-bezier(.2, .8, .2, 1) both; }
