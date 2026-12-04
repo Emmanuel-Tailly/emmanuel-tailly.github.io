@@ -193,3 +193,24 @@ form input:focus, form textarea:focus { border-color: var(--violet); outline: no
 .fiche-image img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #222; filter: saturate(.8) brightness(.9); }
 .fiche-image figcaption { font-size: .78rem; color: var(--discret); margin-top: .5rem; }
 .fiche-image figcaption a { color: var(--discret); text-decoration: underline; }
+
+/* ==========================================================
+   Transition fluide entre l'accueil et la page d'un projet
+   (View Transitions : Chrome, Edge, Safari recents ;
+    les autres navigateurs ont un fondu de secours en JavaScript)
+   ========================================================== */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root) { animation: vt-sortie .22s ease both; }
+::view-transition-new(root) { animation: vt-entree .4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes vt-sortie { to { opacity: 0; } }
+@keyframes vt-entree { from { opacity: 0; transform: translateY(14px); } }
+
+/* Fondu de secours */
+html.fondu-secours body { animation: vt-entree .4s cubic-bezier(.2, .8, .2, 1) both; }
+html.fondu-secours.sortie body { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html.fondu-secours body { animation: none; }
+}

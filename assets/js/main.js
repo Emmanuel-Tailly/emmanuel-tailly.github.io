@@ -25,6 +25,24 @@
   var STATUT = { "termine": "Terminé", "en-cours": "En cours", "a-venir": "À venir" };
   function badge(statut) { return '<span class="statut ' + esc(statut) + '">' + (STATUT[statut] || "") + "</span>"; }
   document.documentElement.classList.add("js");
+  function vtNom(prefixe, id) { return prefixe + "-" + String(id).replace(/[^a-z0-9-]/gi, ""); }
+
+  /* Fondu de secours pour les navigateurs sans transitions entre pages (Firefox) */
+  var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("CSSViewTransitionRule" in window) && !reduit) {
+    document.documentElement.classList.add("fondu-secours");
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/(projet|index)\.html$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return;   /* simple ancre sur la meme page */
+      e.preventDefault();
+      document.documentElement.classList.add("sortie");
+      setTimeout(function () { location.href = a.href; }, 200);
+    });
+    window.addEventListener("pageshow", function () { document.documentElement.classList.remove("sortie"); });
+  }
   /* Pictogrammes simples des categories de competences (traits fins, couleur d'accent) */
   function picto(chemin) { return '<svg class="picto" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + chemin + "</svg>"; }
   var ICONES = {
@@ -72,10 +90,10 @@
 
     /* Cartes projets */
     $("liste-projets").innerHTML = S.projets.filter(function (p) { return !p.masque; }).map(function (p) {
-      var visuel = p.image ? '<div class="carte-image"><img src="' + esc(p.image.src) + '" alt="" loading="lazy" width="800" height="500"></div>' : "";
+      var visuel = p.image ? '<div class="carte-image"><img src="' + esc(p.image.src) + '" alt="" loading="lazy" width="800" height="500" style="view-transition-name: ' + vtNom("photo", p.id) + '"></div>' : "";
       return '<li class="carte' + (p.image ? " avec-image" : "") + '">' + visuel +
         '<div class="carte-corps"><div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
-        '<h3><a href="projet.html?id=' + esc(p.id) + '">' + esc(p.titre) + "</a></h3>" +
+        '<h3><a href="projet.html?id=' + esc(p.id) + '" style="view-transition-name: ' + vtNom("titre", p.id) + '">' + esc(p.titre) + "</a></h3>" +
         "<p>" + esc(p.resume) + "</p>" +
         liste(p.pointsCles, "points") +
         etiquettes(p.technologies.slice(0, 4)) +
@@ -85,7 +103,12 @@
 
     /* Apparition discrete des cartes au defilement */
     var cartes = document.querySelectorAll(".carte");
-    if ("IntersectionObserver" in window) {
+    /* Au retour depuis une fiche projet, les cartes s'affichent directement pour que la transition reste fluide */
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var retour = location.hash || (nav && nav.type === "back_forward") || /projet\.html/.test(document.referrer);
+    if (retour) {
+      cartes.forEach(function (c) { c.classList.add("visible"); });
+    } else if ("IntersectionObserver" in window) {
       var apparition = new IntersectionObserver(function (entrees) {
         entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visible"); apparition.unobserve(en.target); } });
       }, { rootMargin: "0px 0px -40px 0px" });
@@ -182,9 +205,9 @@
         '<a class="retour" href="index.html#projets">Retour aux projets</a>' +
         '<article>' +
           '<div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
-          "<h1>" + esc(p.titre) + "</h1>" +
+          '<h1 style="view-transition-name: ' + vtNom("titre", p.id) + '">' + esc(p.titre) + "</h1>" +
           '<p class="resume">' + esc(p.resume) + "</p>" +
-          (p.image ? '<figure class="fiche-image"><img src="' + esc(p.image.src) + '" alt="" width="800" height="400"><figcaption>Photo : <a href="' + esc(p.image.lien) + '" target="_blank" rel="noopener">' + esc(p.image.auteur) + "</a> sur " + esc(p.image.site) + "</figcaption></figure>" : "") +
+          (p.image ? '<figure class="fiche-image"><img src="' + esc(p.image.src) + '" alt="" width="800" height="400" style="view-transition-name: ' + vtNom("photo", p.id) + '"><figcaption>Photo : <a href="' + esc(p.image.lien) + '" target="_blank" rel="noopener">' + esc(p.image.auteur) + "</a> sur " + esc(p.image.site) + "</figcaption></figure>" : "") +
           '<ul class="fiche-infos">' + infos + "</ul>" +
           (liensFiche.length ? '<div class="boutons" style="margin:0">' + liensFiche.join("") + "</div>" : "") +
           bloc("Contexte et objectifs", "<p>" + esc(p.contexte) + "</p>" + liste(p.objectifs)) +
