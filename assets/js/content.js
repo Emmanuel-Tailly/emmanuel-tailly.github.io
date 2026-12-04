@@ -13,10 +13,8 @@ window.SITE = {
     titre: "Étudiant en BUT Réseaux et Télécommunications, spécialisation Cybersécurité",
     etablissement: "IUT d'Auxerre",
     ville: "Auxerre",
-    photo: "assets/img/profil.jpg",
     accroche:
-      "Je sécurise des infrastructures réseau de bout en bout : pare-feu, commutateurs, serveurs Linux et Windows, supervision. " +
-      "Chaque protection que je mets en place, je la vérifie ensuite par un test d'attaque."
+      "Réseaux, systèmes et sécurité des infrastructures."
   },
 
   /* ---------- Disponibilite (indicateur de l'accueil) ----------
@@ -31,25 +29,15 @@ window.SITE = {
   liens: {
     email: "noeminemmanuel@gmail.com",
     linkedin: "https://www.linkedin.com/in/tailly",
-    github: "" // ex. "https://github.com/votre-identifiant"
+    github: "https://github.com/tailly"
   },
 
   /* ---------- A propos ---------- */
   aPropos: {
     paragraphes: [
-      "Après un baccalauréat général, j'ai rejoint le BUT Réseaux et Télécommunications de l'IUT d'Auxerre en 2024. " +
-      "J'y ai choisi la spécialisation cybersécurité, parce que c'est là que l'administration réseau devient la plus exigeante : " +
-      "une configuration n'est pas terminée tant qu'on ne sait pas comment elle peut être contournée.",
-      "Mon stage à la Mairie de Périgueux m'a montré le quotidien d'une équipe réseau : pannes de commutateurs à diagnostiquer, " +
-      "configurations types à déployer, authentification TACACS+ sur les équipements. En projet, je travaille sur des infrastructures complètes, " +
-      "avec du matériel réel : pare-feu Stormshield, switchs Cisco, serveurs Linux et Windows, outils de supervision.",
-      "Je cherche aujourd'hui un stage, puis une alternance, pour continuer à progresser au sein d'une équipe sécurité ou infrastructure."
-    ],
-    interets: [
-      { titre: "Sécurité des infrastructures réseau", texte: "Cloisonnement par VLAN, filtrage, protection contre les attaques de niveau 2." },
-      { titre: "Administration systèmes et réseaux", texte: "Linux et Windows Server, services d'annuaire, durcissement des services exposés." },
-      { titre: "Supervision et détection d'incidents", texte: "Centralisation des journaux, Wazuh, Splunk, lecture des alertes." },
-      { titre: "Environnements Linux et Windows", texte: "Debian, Ubuntu, Windows Server, Active Directory, PowerShell et Bash." }
+      "Étudiant en 3ème année de BUT Réseaux et Télécommunications à l'IUT d'Auxerre, spécialisation cybersécurité. " +
+      "Stage à la Mairie de Périgueux (2026) : dépannage de commutateurs, configurations types, authentification TACACS+.",
+      "Je recherche un stage, puis une alternance, en cybersécurité ou en administration réseaux."
     ]
   },
 
@@ -89,7 +77,7 @@ window.SITE = {
       duree: "50 heures",
       statut: "termine",
       resume:
-        "Sécurisation complète d'une agence d'entreprise multi-sites, du pare-feu jusqu'aux services, puis vérification de chaque mesure par une attaque réelle.",
+        "Pare-feu, switch, serveurs et supervision d'une agence, chaque mesure vérifiée par une attaque.",
       contexte:
         "L'agence 5 fait partie d'un réseau d'entreprise multi-sites relié par un backbone commun. Son système d'information devait être sécurisé de bout en bout, puis placé sous surveillance pour détecter les incidents.",
       objectifs: [
@@ -154,7 +142,7 @@ window.SITE = {
       duree: "70 heures",
       statut: "en-cours",
       resume:
-        "Authentification Wi-Fi forte par certificats numériques (EAP-TLS) : seuls les utilisateurs et objets munis d'un certificat valide accèdent au réseau.",
+        "Authentification Wi-Fi par certificats (EAP-TLS) avec FreeRADIUS.",
       contexte:
         "Le sujet demande de sécuriser un réseau Wi-Fi avec des certificats numériques, pour répondre aux exigences d'un environnement professionnel ou industriel.",
       objectifs: [
@@ -188,7 +176,7 @@ window.SITE = {
       duree: "",
       statut: "en-cours",
       resume:
-        "Supervision d'un système d'information d'entreprise fictive avec deux outils complémentaires, Wazuh pour la sécurité et Zabbix pour la disponibilité.",
+        "Supervision d'un SI d'entreprise avec Wazuh et Zabbix.",
       contexte:
         "Chaque groupe sécurise et supervise le système d'information d'une entreprise fictive, avec un switch Cisco Catalyst 1000 et un pare-feu Stormshield.",
       objectifs: ["Superviser la sécurité et la disponibilité des serveurs", "Sécuriser le serveur interne"],
@@ -214,7 +202,7 @@ window.SITE = {
       duree: "",
       statut: "termine",
       resume:
-        "Une vingtaine de challenges sur la plateforme Root-Me PRO, côté défense (analyse de journaux, détection) et côté attaque (reconnaissance, élévation de privilèges).",
+        "Une vingtaine de challenges : analyse de journaux, détection, reconnaissance AD, élévation de privilèges.",
       contexte:
         "Découverte du pentesting et de l'analyse SOC sur des environnements d'entraînement fournis par Root-Me PRO.",
       objectifs: [
@@ -254,7 +242,7 @@ window.SITE = {
       duree: "",
       statut: "termine",
       resume:
-        "Conception d'un réseau sécurisé pour une entreprise fictive répartie sur plusieurs sites, avec services réseau et Active Directory.",
+        "Réseau multi-sites sous Packet Tracer : VLAN, ACL, NAT et Active Directory.",
       contexte:
         "Le projet visait à concevoir un réseau sécurisé et efficace pour une entreprise de gestion de parcs éoliens, avec plusieurs sites et services.",
       objectifs: ["Dimensionner l'infrastructure", "Mettre en place les services réseau et la sécurité", "Gérer les utilisateurs de façon centralisée"],
@@ -285,7 +273,7 @@ window.SITE = {
       duree: "",
       statut: "termine",
       resume:
-        "Application web qui découvre les machines d'un réseau, détecte leur système d'exploitation et leurs ports ouverts, puis sauvegarde les résultats.",
+        "Application PHP qui scanne un réseau avec Nmap : hôtes actifs, systèmes, ports ouverts.",
       contexte: "Projet de première année combinant développement web et outils réseau.",
       objectifs: [
         "Découvrir toutes les machines d'un réseau",
@@ -315,14 +303,6 @@ window.SITE = {
     }
   ],
 
-  /* ---------- Autres travaux (TP), affiches en liste courte ---------- */
-  autresTravaux: [
-    { titre: "Labs Stormshield SNS", texte: "Onze labs : filtrage, NAT, VPN IPsec et SSL, authentification LDAP, PKI." },
-    { titre: "Supervision Telegraf, InfluxDB et Grafana", texte: "Supervision d'un poste Windows depuis un serveur Linux, tableaux de bord CPU, disque et mémoire." },
-    { titre: "Splunk", texte: "Parcours Splunk Fundamentals : ingestion de journaux, recherches SPL, tableaux de bord, alertes, forwarders." },
-    { titre: "Transmission OFDM avec GNU Radio", texte: "Modulation OFDM et transmission d'image avec PlutoSDR et RTL-SDR à 433 MHz." }
-  ],
-
   /* ---------- Certifications et formations ----------
    * type : "Certification" uniquement avec justificatif officiel ;
    *        sinon "Attestation", "Formation" ou "En cours"
@@ -350,7 +330,7 @@ window.SITE = {
    * et coller ici son adresse (ex. "https://formspree.io/f/abcdwxyz").
    */
   contact: {
-    phrase: "Vous recrutez un stagiaire ou un alternant en réseaux ou en cybersécurité ? Écrivez-moi, je réponds rapidement.",
+    phrase: "Pour une offre de stage ou d'alternance :",
     formulaire: ""
   }
 };

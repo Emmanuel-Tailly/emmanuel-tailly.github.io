@@ -197,3 +197,56 @@ form input:focus, form textarea:focus { border-color: var(--electrique); outline
   .competences, .cv-grille, .autres dl, .galerie { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ==========================================================
+   Version minimaliste (surcharge les regles precedentes)
+   ========================================================== */
+:root { --largeur: 820px; }
+body { font-size: 1rem; }
+h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.25rem; color: var(--texte); }
+h3 { font-size: 1rem; }
+.accueil { padding: clamp(3.5rem, 10vw, 6.5rem) 0 3rem; }
+.accueil .conteneur { display: block; }
+.accueil h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -0.02em; }
+.accueil .titre { font-size: 1.1rem; color: var(--texte); margin: .75rem 0 .25rem; max-width: none; }
+.accueil .accroche { font-size: 1rem; color: var(--discret); }
+.dispo { background: none; border: 0; padding: 0; margin: 1.5rem 0 0; }
+.dispo li { color: var(--texte); font-size: .97rem; }
+.boutons { margin-top: 1.75rem; }
+.bouton { padding: .5rem 1rem; font-size: .95rem; }
+.section { padding: 3rem 0; }
+#apropos-texte p { color: #cfd8e6; }
+.competences { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+.competences h3 { border: 0; padding: 0; margin-bottom: .35rem; font-size: .98rem; }
+.competences p { color: var(--discret); font-size: .96rem; margin: 0; }
+.projet { grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .5rem 2rem; padding: 1.25rem 0; }
+.projet h3 { font-size: 1.02rem; }
+.projet p { margin: .3rem 0 .6rem; font-size: .96rem; color: var(--discret); }
+.projet .meta, .lire { font-size: .9rem; }
+.etiquettes li { font-size: .78rem; }
+.certif { grid-template-columns: minmax(0, 1fr) 7rem 8rem; padding: 1rem 0; }
+.certif h3 { font-size: 1rem; }
+.certif p { font-size: .93rem; }
+.cv-ligne { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--bord); }
+.cv-ligne:last-child { border-bottom: 1px solid var(--bord); }
+.cv-ligne p { margin: .2rem 0 0; color: var(--discret); font-size: .95rem; }
+.cv-grille { display: block; }
+.contact-grille { display: block; }
+#contact-phrase { color: var(--discret); }
+.coordonnees { margin: .5rem 0 1.5rem; }
+.coordonnees li { padding: .6rem 0; }
+.fiche-entete { padding: 3rem 0 1.5rem; }
+.fiche-entete h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+.fiche-entete .resume { font-size: 1.02rem; color: var(--discret); }
+.fiche-corps { grid-template-columns: minmax(0, 1fr); }
+.fiche-cote { position: static; order: -1; margin-bottom: 2rem; }
+.fiche-corps section { margin-bottom: 2rem; }
+.fiche-corps h2 { font-size: 1.1rem; }
+.fiche-corps li, .fiche-corps p { font-size: .97rem; }
+@media (max-width: 760px) {
+  .competences { grid-template-columns: minmax(0, 1fr); }
+  .projet { grid-template-columns: minmax(0, 1fr); }
+  .certif { grid-template-columns: minmax(0, 1fr) auto; }
+  .cv-ligne { align-items: flex-start; }
+}
+.fiche-corps { gap: 0; } .fiche-cote { margin-bottom: 2.5rem; }
