@@ -96,7 +96,7 @@
 
     /* Certifications */
     $("liste-certifs").innerHTML = S.certifications.map(function (c) {
-      var lien = c.lien ? ' <a href="' + esc(c.lien) + '" target="_blank" rel="noopener">Vérifier</a>' : "";
+      var lien = c.lien ? ' <a href="' + esc(c.lien) + '" target="_blank" rel="noopener">' + (/\.pdf$/i.test(c.lien) ? "Voir le certificat" : "Vérifier") + "</a>" : "";
       return '<li class="certif">' +
         "<div><h3>" + esc(c.nom) + "</h3><p>" + esc(c.organisme) + ". " + esc(c.description) + lien + "</p></div>" +
         '<span class="type' + (c.type === "En cours" ? " en-cours" : "") + '">' + esc(c.type) + "</span>" +

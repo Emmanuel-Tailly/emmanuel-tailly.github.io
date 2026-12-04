@@ -356,8 +356,10 @@ window.SITE = {
   certifications: [
     { nom: "Stormshield Certified Network Administrator (CSNA)", organisme: "Stormshield", date: "Décembre 2026", type: "En cours",
       description: "Administration des pare-feu Stormshield SNS.", lien: "" },
-    { nom: "Notions fondamentales des réseaux", organisme: "Cisco Networking Academy", date: "Mars 2025", type: "Attestation",
-      description: "TCP/IP, adressage IP, équipements réseau, modèle OSI.", lien: "" },
+    { nom: "CCNA : Enterprise Networking, Security and Automation", organisme: "Cisco Networking Academy", date: "Janvier 2026", type: "Cours validé",
+      description: "Cours de la formation CCNA : OSPF, ACL, NAT, VPN, sécurité et automatisation des réseaux d'entreprise.", lien: "assets/docs/certificats/Cisco_CCNA_Enterprise_Networking_Security_Automation.pdf" },
+    { nom: "CCNA : Présentation des réseaux", organisme: "Cisco Networking Academy", date: "Mai 2025", type: "Cours validé",
+      description: "Cours de la formation CCNA : architecture réseau, adressage IPv4 et IPv6, Ethernet, configuration de base des équipements Cisco.", lien: "assets/docs/certificats/Cisco_CCNA_Presentation_des_reseaux.pdf" },
     { nom: "MOOC SecNumacadémie", organisme: "ANSSI", date: "Décembre 2024", type: "Attestation",
       description: "Sécurité du numérique, authentification, sécurité sur Internet, protection des données.", lien: "" }
   ],
