@@ -9,7 +9,10 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204c">
+  <!-- Scripts en "defer" + "blocking=render" : la page s'affiche une fois son contenu cree, ce qui permet la transition fluide -->
+  <script src="assets/js/content.js?v=20261204c" defer blocking="render"></script>
+  <script src="assets/js/main.js?v=20261204c" defer blocking="render"></script>
 </head>
 <body>
   <a class="lien-evitement" href="#fiche">Aller au contenu</a>
@@ -39,8 +42,5 @@
       <a href="index.html#contact">Me contacter</a>
     </div>
   </footer>
-
-  <script src="assets/js/content.js?v=20261204b"></script>
-  <script src="assets/js/main.js?v=20261204b"></script>
 </body>
 </html>
