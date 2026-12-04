@@ -1,0 +1,199 @@
+/* ==========================================================
+   Portfolio Emmanuel Tailly - feuille de style unique
+   Couleurs et polices modifiables dans :root
+   ========================================================== */
+
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --nuit: #070D1A;        /* fond principal, bleu nuit profond */
+  --surface: #0D1730;     /* blocs mis en avant */
+  --bord: #1F2E4E;        /* filets et contours */
+  --texte: #E7EDF7;
+  --discret: #95A3BC;
+  --electrique: #3D7BFF;  /* actions, liens */
+  --cyan: #5FD0E0;        /* disponibilite, mesures de securite */
+  --largeur: 1120px;
+  --texte-max: 68ch;
+  --police: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--nuit); color: var(--texte); font-family: var(--police); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--texte); text-decoration-color: var(--electrique); text-underline-offset: 3px; }
+a:hover { color: #fff; text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 3px; }
+p { margin: 0 0 1em; max-width: var(--texte-max); }
+h1, h2, h3 { line-height: 1.15; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 1.25rem; }
+h3 { font-size: 1.25rem; }
+ul { padding-left: 1.2em; }
+.conteneur { width: min(var(--largeur), 100% - 2.5rem); margin-inline: auto; }
+.discret { color: var(--discret); }
+.lien-evitement { position: absolute; left: -999px; top: 0; background: var(--electrique); color: #fff; padding: .6rem 1rem; z-index: 100; }
+.lien-evitement:focus { left: 1rem; }
+
+/* ---------- En-tete ---------- */
+.entete { position: sticky; top: 0; z-index: 50; background: rgba(7, 13, 26, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.marque { font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+.nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; color: var(--discret); font-size: .95rem; }
+.nav a:hover, .nav a[aria-current="true"] { color: var(--texte); }
+.bouton-menu { display: none; background: none; border: 1px solid var(--bord); color: var(--texte); font: inherit; font-size: .95rem; padding: .4rem .8rem; border-radius: 6px; cursor: pointer; }
+
+/* ---------- Boutons ---------- */
+.boutons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.bouton { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: 6px; border: 1px solid var(--bord); text-decoration: none; font-weight: 500; font-size: .98rem; transition: border-color .15s, background .15s; }
+.bouton:hover { border-color: var(--electrique); }
+.bouton.principal { background: var(--electrique); border-color: var(--electrique); color: #fff; }
+.bouton.principal:hover { background: #5a8fff; }
+.bouton svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- Accueil ---------- */
+.accueil { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem); }
+.accueil .conteneur { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.accueil h1 { font-size: clamp(2.75rem, 7vw, 4.75rem); font-weight: 700; letter-spacing: -0.03em; }
+.accueil .titre { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--discret); margin: 1rem 0 1.5rem; max-width: 34ch; }
+.accueil .accroche { font-size: 1.15rem; }
+.dispo { list-style: none; padding: 1rem 1.2rem; margin: 1.75rem 0 0; border-left: 2px solid var(--cyan); background: var(--surface); max-width: 30rem; }
+.dispo li { display: flex; align-items: center; gap: .7rem; padding: .15rem 0; }
+.dispo .point { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: none; }
+.dispo .indisponible .point { background: var(--discret); }
+.portrait { justify-self: center; width: min(320px, 100%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--bord); box-shadow: 0 0 0 8px var(--nuit), 0 0 0 9px var(--bord); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Seule animation automatique du site : apparition de l'accueil */
+@media (prefers-reduced-motion: no-preference) {
+  .accueil .conteneur > * { animation: apparition .7s ease-out both; }
+  .accueil .conteneur > *:nth-child(2) { animation-delay: .12s; }
+  @keyframes apparition { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--bord); }
+.intro-section { color: var(--discret); margin-top: -.5rem; margin-bottom: 2.5rem; }
+
+/* A propos */
+.apropos-grille { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+.interets { display: grid; gap: 1.25rem; align-content: start; }
+.interets div { padding-left: 1rem; border-left: 1px solid var(--bord); }
+.interets h3 { font-size: 1.02rem; margin-bottom: .25rem; }
+.interets p { color: var(--discret); margin: 0; font-size: .98rem; }
+
+/* Competences */
+.competences { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.competences h3 { font-size: 1.05rem; padding-bottom: .6rem; border-bottom: 1px solid var(--electrique); margin-bottom: .9rem; }
+.competences ul { list-style: none; padding: 0; margin: 0; }
+.competences li { padding: .3rem 0; color: #cfd8e6; font-size: .98rem; }
+
+/* Projet phare */
+.phare { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 3.5rem; }
+.phare h3 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin: .4rem 0 1rem; }
+.phare .cadre { color: var(--discret); font-size: .95rem; }
+.phare ul { margin: 0 0 1.5rem; }
+.phare li { margin-bottom: .5rem; }
+.phare figure { margin: 0; overflow-x: auto; }
+.phare figure img { min-width: 440px; width: 100%; }
+.phare figcaption { color: var(--discret); font-size: .88rem; margin-top: .75rem; }
+.phare figcaption .cle { color: var(--electrique); font-weight: 600; }
+
+/* Liste des projets */
+.projets { list-style: none; padding: 0; margin: 0; }
+.projet { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 1.5rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid var(--bord); align-items: start; }
+.projet:last-child { border-bottom: 1px solid var(--bord); }
+.projet .meta { color: var(--discret); font-size: .92rem; }
+.projet h3 a { text-decoration: none; }
+.projet h3 a:hover { text-decoration: underline; text-decoration-color: var(--electrique); }
+.projet p { margin: .5rem 0 .75rem; color: #cfd8e6; }
+.statut { display: inline-block; margin-top: .35rem; font-size: .85rem; color: var(--cyan); }
+.etiquettes { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+.etiquettes li { font-size: .82rem; color: var(--discret); border: 1px solid var(--bord); padding: .1rem .55rem; border-radius: 4px; }
+.lire { white-space: nowrap; font-size: .95rem; }
+
+.autres { margin-top: 3.5rem; }
+.autres h3 { margin-bottom: 1rem; }
+.autres dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 3rem; margin: 0; }
+.autres dt { font-weight: 600; }
+.autres dd { margin: .2rem 0 0; color: var(--discret); font-size: .97rem; }
+
+/* Certifications */
+.certifs { list-style: none; padding: 0; margin: 0; }
+.certif { display: grid; grid-template-columns: minmax(0, 1fr) 10rem 8rem; gap: .5rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--bord); align-items: baseline; }
+.certif:last-child { border-bottom: 1px solid var(--bord); }
+.certif h3 { font-size: 1.08rem; }
+.certif p { margin: .3rem 0 0; color: var(--discret); font-size: .96rem; }
+.certif .type, .certif .date { font-size: .92rem; }
+.certif .type.en-cours { color: var(--cyan); }
+
+/* CV */
+.cv-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.cv-bloc { border: 1px solid var(--bord); border-radius: 10px; padding: 1.75rem; display: flex; flex-direction: column; }
+.cv-bloc h3 { margin-bottom: .5rem; }
+.cv-bloc p { color: var(--discret); flex: 1; }
+.cv-bloc .bouton { align-self: flex-start; margin-top: .5rem; }
+
+/* Contact */
+.contact-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+.coordonnees { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.coordonnees li { padding: .75rem 0; border-top: 1px solid var(--bord); display: flex; gap: 1rem; }
+.coordonnees li span:first-child { color: var(--discret); width: 6rem; flex: none; }
+form label { display: block; font-size: .95rem; margin: 0 0 .35rem; }
+form input, form textarea { width: 100%; font: inherit; color: var(--texte); background: var(--surface); border: 1px solid var(--bord); border-radius: 6px; padding: .7rem .8rem; margin-bottom: 1.1rem; }
+form textarea { min-height: 140px; resize: vertical; }
+form input:focus, form textarea:focus { border-color: var(--electrique); outline: none; }
+.message-form { font-size: .95rem; margin-top: .75rem; }
+
+/* Pied de page */
+.pied { border-top: 1px solid var(--bord); padding: 2rem 0; color: var(--discret); font-size: .9rem; }
+.pied .conteneur { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+/* ---------- Fiche projet ---------- */
+.fiche-entete { padding: clamp(3rem, 7vw, 5rem) 0 2.5rem; }
+.retour { display: inline-block; margin-bottom: 2rem; color: var(--discret); text-decoration: none; font-size: .95rem; }
+.retour:hover { color: var(--texte); }
+.fiche-entete h1 { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 22ch; }
+.fiche-entete .resume { font-size: 1.15rem; margin-top: 1.25rem; }
+.fiche-infos { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; color: var(--discret); font-size: .95rem; }
+.fiche-infos strong { color: var(--texte); font-weight: 500; display: block; }
+.fiche-corps { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: clamp(2rem, 5vw, 4.5rem); padding-bottom: 4rem; }
+.fiche-corps section { margin-bottom: 2.75rem; }
+.fiche-corps h2 { font-size: 1.4rem; margin-bottom: .9rem; }
+.fiche-corps li { margin-bottom: .45rem; max-width: var(--texte-max); }
+.fiche-cote { position: sticky; top: 90px; align-self: start; }
+.fiche-cote h2 { font-size: 1rem; color: var(--discret); font-weight: 500; margin-bottom: .75rem; }
+.note { border-left: 2px solid var(--electrique); padding: .9rem 1.1rem; background: var(--surface); color: #cfd8e6; max-width: var(--texte-max); }
+.galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.galerie figure { margin: 0; }
+.galerie a { display: block; border: 1px solid var(--bord); border-radius: 6px; overflow: hidden; background: #fff; }
+.galerie img { width: 100%; height: 190px; object-fit: cover; object-position: top left; }
+.galerie figcaption { color: var(--discret); font-size: .88rem; margin-top: .5rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .competences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phare, .apropos-grille, .contact-grille, .fiche-corps { grid-template-columns: minmax(0, 1fr); }
+  .fiche-cote { position: static; }
+  .projet { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .certif { grid-template-columns: minmax(0, 1fr) auto; }
+  .certif .date { grid-column: 2; grid-row: 1; }
+  .certif .type { grid-column: 1; }
+}
+@media (max-width: 760px) {
+  .bouton-menu { display: block; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--nuit); border-bottom: 1px solid var(--bord); }
+  .nav.ouvert { display: block; }
+  .nav ul { flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem; }
+  .nav a { display: block; padding: .7rem 0; font-size: 1.05rem; }
+  .accueil .conteneur { grid-template-columns: minmax(0, 1fr); }
+  .portrait { grid-row: 1; width: 168px; justify-self: start; }
+  .competences, .cv-grille, .autres dl, .galerie { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
