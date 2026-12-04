@@ -178,3 +178,18 @@ form input:focus, form textarea:focus { border-color: var(--violet); outline: no
 .cv-ligne { flex-direction: column; align-items: flex-start; justify-content: space-between; }
 .cv-ligne .boutons { margin-top: 1.5rem !important; }
 .fiche section ul.etiquettes { padding-left: 0; } .fiche section ul.etiquettes li { margin: 0; color: #BDBDBB; }
+/* Photo de profil : affichee en 140 px, fichier en 420 px pour rester nette sur les ecrans haute densite */
+.portrait { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 1.75rem; border: 1px solid var(--filet); }
+@media (max-width: 640px) { .portrait { width: 112px; height: 112px; } }
+
+/* ---------- Images des cartes et pictogrammes ---------- */
+.carte.avec-image { padding: 0; }
+.carte-corps { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.carte-image { aspect-ratio: 16 / 10; overflow: hidden; background: #222; border-bottom: 1px solid var(--filet); }
+.carte-image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) brightness(.85); transition: filter .3s, transform .4s; }
+.carte:hover .carte-image img { filter: saturate(.9) brightness(.95); transform: scale(1.03); }
+.picto { width: 30px; height: 30px; color: var(--violet); margin-bottom: .9rem; display: block; }
+.fiche-image { margin: 0 0 1.5rem; }
+.fiche-image img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #222; filter: saturate(.8) brightness(.9); }
+.fiche-image figcaption { font-size: .78rem; color: var(--discret); margin-top: .5rem; }
+.fiche-image figcaption a { color: var(--discret); text-decoration: underline; }

@@ -58,12 +58,14 @@ window.SITE = {
    * dossier     -> PDF du dossier technique dans assets/docs/ ("" si aucun)
    * github      -> lien du depot ("" si aucun)
    * masque      -> true pour ne pas afficher le projet sur le site
+   * image       -> photo de la carte (Unsplash ou Pexels) et son credit ; omettre pour aucune image
    * missions    -> ce que vous avez fait personnellement (laisser [] si non precise)
    * difficultes -> difficultes rencontrees et solutions ([] si non precise)
    */
   projets: [
     {
       id: "sae-401",
+      image: { src: "https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=800", auteur: "panumas nikhomkhai", site: "Pexels", lien: "https://www.pexels.com/fr-fr/photo/gros-plan-photo-de-plate-forme-miniere-1148820/" },
       type: "SAÉ 401",
       annee: "2026",
       dossier: "assets/docs/SAE401_Securisation_SI_agence.pdf",
@@ -129,6 +131,7 @@ window.SITE = {
 
     {
       id: "sae-503",
+      image: { src: "https://images.pexels.com/photos/5380618/pexels-photo-5380618.jpeg?auto=compress&cs=tinysrgb&w=800", auteur: "Tima Miroshnichenko", site: "Pexels", lien: "https://www.pexels.com/fr-fr/photo/internet-technologie-ordinateur-afficher-5380618/" },
       type: "SAÉ 503",
       annee: "2026",
       dossier: "",
@@ -158,6 +161,7 @@ window.SITE = {
 
     {
       id: "root-me-pro",
+      image: { src: "https://images.pexels.com/photos/7107487/pexels-photo-7107487.jpeg?auto=compress&cs=tinysrgb&w=800", auteur: "Gagareen", site: "Pexels", lien: "https://www.pexels.com/fr-fr/photo/texte-varan-controleur-surveillant-7107487/" },
       type: "SAÉ 3.04",
       annee: "2025",
       dossier: "",
@@ -201,6 +205,7 @@ window.SITE = {
 
     {
       id: "parc-eolien",
+      image: { src: "https://images.pexels.com/photos/2881232/pexels-photo-2881232.jpeg?auto=compress&cs=tinysrgb&w=800", auteur: "Brett Sayles", site: "Pexels", lien: "https://www.pexels.com/fr-fr/photo/cables-connectes-aux-ports-ethernet-2881232/" },
       type: "SAÉ 2.01",
       annee: "2025",
       dossier: "assets/docs/SAE201_Reseau_parcs_eoliens.pdf",
@@ -235,6 +240,7 @@ window.SITE = {
 
     {
       id: "supervision",
+      image: { src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=70&auto=format&fit=crop", auteur: "Luke Chesser", site: "Unsplash", lien: "https://unsplash.com/fr/photos/JKUTrJ4vK00" },
       type: "TP R5.11",
       annee: "2026",
       dossier: "",
@@ -265,6 +271,7 @@ window.SITE = {
 
     {
       id: "wifi-eap-tls",
+      image: { src: "https://images.unsplash.com/photo-1670235727895-3dc64cbc2418?w=800&q=70&auto=format&fit=crop&crop=right", auteur: "yasara hansani", site: "Unsplash", lien: "https://unsplash.com/fr/photos/Y81s6NPBRC8" },
       type: "SAÉ",
       annee: "2026",
       dossier: "",

@@ -25,6 +25,15 @@
   var STATUT = { "termine": "Terminé", "en-cours": "En cours", "a-venir": "À venir" };
   function badge(statut) { return '<span class="statut ' + esc(statut) + '">' + (STATUT[statut] || "") + "</span>"; }
   document.documentElement.classList.add("js");
+  /* Pictogrammes simples des categories de competences (traits fins, couleur d'accent) */
+  function picto(chemin) { return '<svg class="picto" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + chemin + "</svg>"; }
+  var ICONES = {
+    "Sécurité offensive": picto('<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/>'),
+    "Sécurité défensive": picto('<path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 6-8"/>'),
+    "Réseaux": picto('<rect x="12" y="3" width="8" height="7"/><rect x="3" y="22" width="8" height="7"/><rect x="21" y="22" width="8" height="7"/><path d="M16 10v6M7 22v-6h18v6"/>'),
+    "Systèmes": picto('<rect x="4" y="5" width="24" height="16"/><path d="M12 27h8M16 21v6M9 11l3 3-3 3M15 17h6"/>'),
+    "Développement": picto('<path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/>')
+  };
   var ICONE_TELECHARGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
 
   /* ---------- Menu mobile ---------- */
@@ -58,19 +67,20 @@
     $("apropos-texte").innerHTML = S.aPropos.paragraphes.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
 
     $("liste-competences").innerHTML = S.competences.map(function (c) {
-      return "<div><h3>" + esc(c.categorie) + "</h3>" + etiquettes(c.items) + "</div>";
+      return "<div>" + (ICONES[c.categorie] || "") + "<h3>" + esc(c.categorie) + "</h3>" + etiquettes(c.items) + "</div>";
     }).join("");
 
     /* Cartes projets */
     $("liste-projets").innerHTML = S.projets.filter(function (p) { return !p.masque; }).map(function (p) {
-      return '<li class="carte">' +
-        '<div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
+      var visuel = p.image ? '<div class="carte-image"><img src="' + esc(p.image.src) + '" alt="" loading="lazy" width="800" height="500"></div>' : "";
+      return '<li class="carte' + (p.image ? " avec-image" : "") + '">' + visuel +
+        '<div class="carte-corps"><div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
         '<h3><a href="projet.html?id=' + esc(p.id) + '">' + esc(p.titre) + "</a></h3>" +
         "<p>" + esc(p.resume) + "</p>" +
         liste(p.pointsCles, "points") +
         etiquettes(p.technologies.slice(0, 4)) +
         '<div class="carte-pied"><span class="fleche">Découvrir le projet</span></div>' +
-      "</li>";
+      "</div></li>";
     }).join("");
 
     /* Apparition discrete des cartes au defilement */
@@ -171,6 +181,7 @@
           '<div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
           "<h1>" + esc(p.titre) + "</h1>" +
           '<p class="resume">' + esc(p.resume) + "</p>" +
+          (p.image ? '<figure class="fiche-image"><img src="' + esc(p.image.src) + '" alt="" width="800" height="400"><figcaption>Photo : <a href="' + esc(p.image.lien) + '" target="_blank" rel="noopener">' + esc(p.image.auteur) + "</a> sur " + esc(p.image.site) + "</figcaption></figure>" : "") +
           '<ul class="fiche-infos">' + infos + "</ul>" +
           (liensFiche.length ? '<div class="boutons" style="margin:0">' + liensFiche.join("") + "</div>" : "") +
           bloc("Contexte et objectifs", "<p>" + esc(p.contexte) + "</p>" + liste(p.objectifs)) +
