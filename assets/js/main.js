@@ -27,7 +27,6 @@
   document.documentElement.classList.add("js");
   /* Indique si la transition entre pages a bien eu lieu (diagnostic : <html data-transition="oui">) */
   window.addEventListener("pagereveal", function (e) { document.documentElement.dataset.transition = e.viewTransition ? "oui" : "non"; });
-  function vtNom(prefixe, id) { return prefixe + "-" + String(id).replace(/[^a-z0-9-]/gi, ""); }
 
   /* Fondu de secours pour les navigateurs sans transitions entre pages (Firefox) */
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,10 +91,10 @@
 
     /* Cartes projets */
     $("liste-projets").innerHTML = S.projets.filter(function (p) { return !p.masque; }).map(function (p) {
-      var visuel = p.image ? '<div class="carte-image"><img src="' + esc(p.image.src) + '" alt="" loading="lazy" width="800" height="500" style="view-transition-name: ' + vtNom("photo", p.id) + '"></div>' : "";
+      var visuel = p.image ? '<div class="carte-image"><img src="' + esc(p.image.src) + '" alt="" loading="lazy" width="800" height="500"></div>' : "";
       return '<li class="carte' + (p.image ? " avec-image" : "") + '">' + visuel +
         '<div class="carte-corps"><div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
-        '<h3><a href="projet.html?id=' + esc(p.id) + '" style="view-transition-name: ' + vtNom("titre", p.id) + '">' + esc(p.titre) + "</a></h3>" +
+        '<h3><a href="projet.html?id=' + esc(p.id) + '">' + esc(p.titre) + "</a></h3>" +
         "<p>" + esc(p.resume) + "</p>" +
         liste(p.pointsCles, "points") +
         etiquettes(p.technologies.slice(0, 4)) +
@@ -207,9 +206,9 @@
         '<a class="retour" href="index.html#projets">Retour aux projets</a>' +
         '<article>' +
           '<div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
-          '<h1 style="view-transition-name: ' + vtNom("titre", p.id) + '">' + esc(p.titre) + "</h1>" +
+          '<h1>' + esc(p.titre) + "</h1>" +
           '<p class="resume">' + esc(p.resume) + "</p>" +
-          (p.image ? '<figure class="fiche-image"><img src="' + esc(p.image.src) + '" alt="" width="800" height="400" style="view-transition-name: ' + vtNom("photo", p.id) + '"><figcaption>Photo : <a href="' + esc(p.image.lien) + '" target="_blank" rel="noopener">' + esc(p.image.auteur) + "</a> sur " + esc(p.image.site) + "</figcaption></figure>" : "") +
+          (p.image ? '<figure class="fiche-image"><img src="' + esc(p.image.src) + '" alt="" width="800" height="400"><figcaption>Photo : <a href="' + esc(p.image.lien) + '" target="_blank" rel="noopener">' + esc(p.image.auteur) + "</a> sur " + esc(p.image.site) + "</figcaption></figure>" : "") +
           '<ul class="fiche-infos">' + infos + "</ul>" +
           (liensFiche.length ? '<div class="boutons" style="margin:0">' + liensFiche.join("") + "</div>" : "") +
           bloc("Contexte et objectifs", "<p>" + esc(p.contexte) + "</p>" + liste(p.objectifs)) +
