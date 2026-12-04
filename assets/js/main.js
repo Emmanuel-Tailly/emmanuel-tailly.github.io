@@ -14,11 +14,18 @@
     });
   }
   function $(id) { return document.getElementById(id); }
-  function liste(items) {
-    return items && items.length ? "<ul>" + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>" : "";
+  function liste(items, classe) {
+    return items && items.length
+      ? "<ul" + (classe ? ' class="' + classe + '"' : "") + ">" + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"
+      : "";
   }
+  function etiquettes(items) {
+    return '<ul class="etiquettes">' + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+  }
+  var STATUT = { "termine": "Terminé", "en-cours": "En cours", "a-venir": "À venir" };
+  function badge(statut) { return '<span class="statut ' + esc(statut) + '">' + (STATUT[statut] || "") + "</span>"; }
+  document.documentElement.classList.add("js");
   var ICONE_TELECHARGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
-  var LIBELLE_STATUT = { "termine": "Terminé", "en-cours": "En cours" };
 
   /* ---------- Menu mobile ---------- */
   var bouton = document.querySelector(".bouton-menu");
@@ -44,50 +51,54 @@
     $("dispo").innerHTML = (S.disponibilite || []).map(function (d) {
       return '<li class="' + esc(d.etat) + '"><span class="point" aria-hidden="true"></span>' + esc(d.texte) + "</li>";
     }).join("");
-    if (!(S.disponibilite || []).length) $("dispo").remove();
 
-    var b = ['<a class="bouton principal" href="#cv">CV</a>', '<a class="bouton" href="#projets">Projets</a>'];
-    if (L.linkedin) b.push('<a class="bouton" href="' + esc(L.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
-    if (L.github) b.push('<a class="bouton" href="' + esc(L.github) + '" target="_blank" rel="noopener">GitHub</a>');
+    var b = ['<a class="bouton principal" href="#projets">Découvrir mes projets</a>', '<a class="bouton" href="#cv">Télécharger mon CV</a>'];
     $("boutons-accueil").innerHTML = b.join("");
 
-    /* A propos */
     $("apropos-texte").innerHTML = S.aPropos.paragraphes.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
 
-    /* Competences */
     $("liste-competences").innerHTML = S.competences.map(function (c) {
-      return "<div><h3>" + esc(c.categorie) + "</h3><p>" + c.items.map(esc).join(", ") + "</p></div>";
+      return "<div><h3>" + esc(c.categorie) + "</h3>" + etiquettes(c.items) + "</div>";
     }).join("");
 
-    /* Projets */
-    $("liste-projets").innerHTML = S.projets.map(function (p) {
-      return '<li class="projet">' +
-        '<div class="meta">' + esc(p.periode) + (p.statut === "en-cours" ? '<br><span class="statut">En cours</span>' : "") + "</div>" +
-        "<div>" +
-          '<h3><a href="projet.html?id=' + esc(p.id) + '">' + esc(p.titre) + "</a></h3>" +
-          "<p>" + esc(p.resume) + "</p>" +
-          '<ul class="etiquettes">' + p.technologies.slice(0, 4).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
-        "</div>" +
-        '<a class="lire" href="projet.html?id=' + esc(p.id) + '" aria-label="Lire la fiche : ' + esc(p.titre) + '">Lire la fiche</a>' +
+    /* Cartes projets */
+    $("liste-projets").innerHTML = S.projets.filter(function (p) { return !p.masque; }).map(function (p) {
+      return '<li class="carte">' +
+        '<div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
+        '<h3><a href="projet.html?id=' + esc(p.id) + '">' + esc(p.titre) + "</a></h3>" +
+        "<p>" + esc(p.resume) + "</p>" +
+        liste(p.pointsCles, "points") +
+        etiquettes(p.technologies.slice(0, 4)) +
+        '<div class="carte-pied"><span class="fleche">Découvrir le projet</span></div>' +
       "</li>";
     }).join("");
 
+    /* Apparition discrete des cartes au defilement */
+    var cartes = document.querySelectorAll(".carte");
+    if ("IntersectionObserver" in window) {
+      var apparition = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visible"); apparition.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -40px 0px" });
+      cartes.forEach(function (c) { apparition.observe(c); });
+    } else {
+      cartes.forEach(function (c) { c.classList.add("visible"); });
+    }
 
     /* Certifications */
     $("liste-certifs").innerHTML = S.certifications.map(function (c) {
       var lien = c.lien ? ' <a href="' + esc(c.lien) + '" target="_blank" rel="noopener">Vérifier</a>' : "";
-      var classe = c.type === "En cours" ? "type en-cours" : "type";
       return '<li class="certif">' +
         "<div><h3>" + esc(c.nom) + "</h3><p>" + esc(c.organisme) + ". " + esc(c.description) + lien + "</p></div>" +
-        '<span class="' + classe + '">' + esc(c.type) + "</span>" +
-        '<span class="date discret">' + esc(c.date) + "</span>" +
+        '<span class="type' + (c.type === "En cours" ? " en-cours" : "") + '">' + esc(c.type) + "</span>" +
+        '<span class="date">' + esc(c.date) + "</span>" +
       "</li>";
     }).join("");
 
     /* CV */
     $("liste-cv").innerHTML = S.cv.map(function (c) {
       return '<div class="cv-ligne"><div><h3>' + esc(c.titre) + "</h3><p>" + esc(c.texte) + "</p></div>" +
-        '<a class="bouton" href="' + esc(c.fichier) + '" download>' + ICONE_TELECHARGER + "PDF</a></div>";
+        '<div class="boutons" style="margin:0"><a class="bouton" href="' + esc(c.fichier) + '" target="_blank" rel="noopener">Consulter</a>' +
+        '<a class="bouton principal" href="' + esc(c.fichier) + '" download>' + ICONE_TELECHARGER + "Télécharger</a></div></div>";
     }).join("");
 
     /* Contact */
@@ -111,14 +122,11 @@
         e.preventDefault();
         var f = e.target, retour = $("f-retour");
         fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
-          .then(function (r) {
-            if (!r.ok) throw new Error();
-            f.reset(); retour.textContent = "Message envoyé. Je vous réponds par e-mail.";
-          })
+          .then(function (r) { if (!r.ok) throw new Error(); f.reset(); retour.textContent = "Message envoyé. Je vous réponds par e-mail."; })
           .catch(function () { retour.textContent = "Le message n'est pas parti. Écrivez-moi directement à " + L.email + "."; });
       });
     } else if (L.email) {
-      $("formulaire").innerHTML = '<a class="bouton principal" href="mailto:' + esc(L.email) + '?subject=' + encodeURIComponent("Stage ou alternance") + '">Envoyer un e-mail</a>';
+      $("formulaire").innerHTML = '<a class="bouton principal" href="mailto:' + esc(L.email) + "?subject=" + encodeURIComponent("Stage ou alternance") + '">Me contacter</a>';
     }
 
     /* Lien actif dans la navigation */
@@ -140,7 +148,7 @@
     var id = new URLSearchParams(location.search).get("id");
     var p = S.projets.filter(function (x) { return x.id === id; })[0];
     if (!p) {
-      $("fiche").innerHTML = '<div class="conteneur fiche-entete"><a class="retour" href="index.html#projets">Retour aux projets</a><h1>Projet introuvable</h1><p class="resume">Ce lien ne correspond à aucun projet. Revenez à la liste pour choisir une fiche.</p></div>';
+      $("fiche").innerHTML = '<div class="conteneur"><a class="retour" href="index.html#projets">Retour aux projets</a><div><h1>Projet introuvable</h1><p>Ce lien ne correspond à aucun projet. Revenez à la liste pour choisir un projet.</p></div></div>';
       return;
     }
     document.title = p.titre + " | Emmanuel Tailly";
@@ -148,38 +156,32 @@
     if (md) md.setAttribute("content", p.resume);
 
     function bloc(titre, html) { return html ? "<section><h2>" + esc(titre) + "</h2>" + html + "</section>" : ""; }
-    var infos = [["Cadre", p.cadre], ["Période", p.periode], ["Durée", p.duree], ["Statut", LIBELLE_STATUT[p.statut]]]
+    var infos = [["Cadre", p.cadre], ["Période", p.periode], ["Durée", p.duree]]
       .filter(function (i) { return i[1]; })
       .map(function (i) { return "<li><strong>" + esc(i[1]) + "</strong>" + esc(i[0]) + "</li>"; }).join("");
-
     var archi = p.architecture ? "<p>" + esc(p.architecture.texte) + "</p>" + liste(p.architecture.points) : "";
-    var galerie = (p.images || []).length ? '<div class="galerie">' + p.images.map(function (im) {
-      return '<figure><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.legende) + '" loading="lazy"></a><figcaption>' + esc(im.legende) + "</figcaption></figure>";
-    }).join("") + "</div>" : "";
+    var liensFiche = [];
+    if (p.dossier) liensFiche.push('<a class="bouton principal" href="' + esc(p.dossier) + '" target="_blank" rel="noopener">' + ICONE_TELECHARGER + "Dossier technique (PDF)</a>");
+    if (p.github) liensFiche.push('<a class="bouton" href="' + esc(p.github) + '" target="_blank" rel="noopener">Dépôt GitHub</a>');
 
     $("fiche").innerHTML =
-      '<div class="conteneur fiche-entete">' +
+      '<div class="conteneur">' +
         '<a class="retour" href="index.html#projets">Retour aux projets</a>' +
-        "<h1>" + esc(p.titre) + "</h1>" +
-        '<p class="resume">' + esc(p.resume) + "</p>" +
-        '<ul class="fiche-infos">' + infos + "</ul>" +
-      "</div>" +
-      '<div class="conteneur fiche-corps">' +
-        "<div>" +
+        '<article>' +
+          '<div class="carte-haut"><span>' + esc(p.type) + ", " + esc(p.annee) + "</span>" + badge(p.statut) + "</div>" +
+          "<h1>" + esc(p.titre) + "</h1>" +
+          '<p class="resume">' + esc(p.resume) + "</p>" +
+          '<ul class="fiche-infos">' + infos + "</ul>" +
+          (liensFiche.length ? '<div class="boutons" style="margin:0">' + liensFiche.join("") + "</div>" : "") +
           bloc("Contexte et objectifs", "<p>" + esc(p.contexte) + "</p>" + liste(p.objectifs)) +
-          
+          bloc("Outils", etiquettes(p.technologies)) +
           bloc("Ce que j'ai réalisé", liste(p.missions)) +
-          bloc(p.id === "root-me-pro" ? "Challenges" : "Architecture et fonctionnement", archi) +
-          bloc("Résultats des tests", liste(p.resultats)) +
+          bloc(p.id === "root-me-pro" ? "Challenges" : "Fonctionnement", archi) +
+          bloc("Difficultés rencontrées", liste(p.difficultes)) +
+          bloc("Résultats obtenus", liste(p.resultats)) +
           bloc("Compétences acquises", liste(p.competencesAcquises)) +
-          bloc("Captures d'écran", galerie) +
           (p.note ? '<p class="note">' + esc(p.note) + "</p>" : "") +
-        "</div>" +
-        '<aside class="fiche-cote">' +
-          "<h2>Technologies et outils</h2>" +
-          '<ul class="etiquettes">' + p.technologies.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
-          (p.github ? '<p style="margin-top:1.5rem"><a class="bouton" href="' + esc(p.github) + '" target="_blank" rel="noopener">Voir le dépôt GitHub</a></p>' : "") +
-        "</aside>" +
+        "</article>" +
       "</div>";
   }
 })();

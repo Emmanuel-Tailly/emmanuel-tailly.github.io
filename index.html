@@ -7,8 +7,7 @@
   <meta name="description" content="Portfolio d'Emmanuel Tailly, étudiant cybersécurité en BUT Réseaux et Télécommunications à l'IUT d'Auxerre : sécurité des réseaux, administration systèmes et réseaux. Recherche de stage cybersécurité (mars 2027) et d'alternance cybersécurité (septembre 2027).">
   <meta name="keywords" content="portfolio cybersécurité, étudiant cybersécurité, BUT Réseaux et Télécommunications, sécurité des réseaux, administration systèmes et réseaux, recherche stage cybersécurité, recherche alternance cybersécurité, Auxerre">
   <meta name="author" content="Emmanuel Tailly">
-  <meta name="theme-color" content="#070D1A">
-  <!-- A REMPLACER par l'adresse finale du site (voir README) -->
+  <meta name="theme-color" content="#151515">
   <link rel="canonical" href="https://tailly.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="fr_FR">
@@ -22,8 +21,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script type="application/ld+json">
   {
@@ -33,7 +32,7 @@
     "jobTitle": "Étudiant en BUT Réseaux et Télécommunications, spécialisation cybersécurité",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "IUT d'Auxerre" },
     "address": { "@type": "PostalAddress", "addressLocality": "Auxerre", "addressCountry": "FR" },
-    "sameAs": ["https://www.linkedin.com/in/tailly"],
+    "sameAs": ["https://www.linkedin.com/in/tailly", "https://github.com/tailly"],
     "knowsAbout": ["Cybersécurité", "Sécurité des réseaux", "Administration systèmes et réseaux", "Stormshield", "Cisco", "Linux", "Windows Server", "Wazuh"]
   }
   </script>
@@ -47,10 +46,11 @@
       <button class="bouton-menu" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <ul>
-          <li><a href="#a-propos">Profil</a></li>
-          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#a-propos">À propos</a></li>
           <li><a href="#projets">Projets</a></li>
-          <li><a href="#formations">Formations</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#certifications">Certifications</a></li>
           <li><a href="#cv">CV</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -61,45 +61,46 @@
   <main id="contenu">
     <section class="accueil" id="accueil">
       <div class="conteneur">
-        <div>
+        <div class="accueil-texte">
+          <ul class="dispo" id="dispo" aria-label="Disponibilité"></ul>
           <h1 data-champ="nom">Emmanuel Tailly</h1>
           <p class="titre" data-champ="titre"></p>
           <p class="accroche" data-champ="accroche"></p>
-          <ul class="dispo" id="dispo" aria-label="Disponibilité"></ul>
           <div class="boutons" id="boutons-accueil"></div>
         </div>
+        <img class="illustration" src="assets/img/illustration-reseau.svg" alt="" width="480" height="400">
       </div>
     </section>
 
-    <section class="section" id="a-propos">
+    <section class="section alt" id="a-propos">
       <div class="conteneur">
-        <h2>Profil</h2>
+        <h2>À propos</h2>
         <div id="apropos-texte"></div>
       </div>
     </section>
 
-    <section class="section" id="competences">
+    <section class="section" id="projets">
+      <div class="conteneur">
+        <h2>Projets et réalisations</h2>
+        <ul class="grille-projets" id="liste-projets"></ul>
+      </div>
+    </section>
+
+    <section class="section alt" id="competences">
       <div class="conteneur">
         <h2>Compétences</h2>
         <div class="competences" id="liste-competences"></div>
       </div>
     </section>
 
-    <section class="section" id="projets">
-      <div class="conteneur">
-        <h2>Projets</h2>
-        <ul class="projets" id="liste-projets"></ul>
-      </div>
-    </section>
-
-    <section class="section" id="formations">
+    <section class="section" id="certifications">
       <div class="conteneur">
         <h2>Certifications et formations</h2>
         <ul class="certifs" id="liste-certifs"></ul>
       </div>
     </section>
 
-    <section class="section" id="cv">
+    <section class="section alt" id="cv">
       <div class="conteneur">
         <h2>CV</h2>
         <div class="cv-grille" id="liste-cv"></div>
@@ -108,14 +109,10 @@
 
     <section class="section" id="contact">
       <div class="conteneur">
-        <div class="contact-grille">
-          <div>
-            <h2>Contact</h2>
-            <p id="contact-phrase"></p>
-            <ul class="coordonnees" id="coordonnees"></ul>
-          </div>
-          <div id="formulaire"></div>
-        </div>
+        <h2>Contact</h2>
+        <p id="contact-phrase"></p>
+        <ul class="coordonnees" id="coordonnees"></ul>
+        <div id="formulaire"></div>
       </div>
     </section>
   </main>
@@ -123,7 +120,13 @@
   <footer class="pied">
     <div class="conteneur">
       <span>© <span id="annee"></span> Emmanuel Tailly</span>
-      <a href="#accueil">Haut de page</a>
+      <nav aria-label="Liens du pied de page">
+        <a href="#projets">Projets</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/tailly" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/tailly" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </div>
   </footer>
 

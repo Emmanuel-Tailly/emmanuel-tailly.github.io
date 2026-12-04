@@ -10,19 +10,19 @@ window.SITE = {
   /* ---------- Identite ---------- */
   profil: {
     nom: "Emmanuel Tailly",
-    titre: "Étudiant en BUT Réseaux et Télécommunications, spécialisation Cybersécurité",
+    titre: "Étudiant en BUT Réseaux & Télécommunications, spécialisation Cybersécurité",
     etablissement: "IUT d'Auxerre",
     ville: "Auxerre",
     accroche:
-      "Réseaux, systèmes et sécurité des infrastructures."
+      "Je configure, durcis et teste des infrastructures réseau : pare-feu, commutateurs, serveurs Linux et Windows, supervision."
   },
 
   /* ---------- Disponibilite (indicateur de l'accueil) ----------
    * etat : "disponible" (point cyan) ou "indisponible" (point gris)
    */
   disponibilite: [
-    { etat: "disponible", texte: "Stage du 15 mars au 18 juin 2027" },
-    { etat: "disponible", texte: "Alternance à partir de septembre 2027" }
+    { etat: "disponible", texte: "Disponible en stage du 15 mars au 18 juin 2027" },
+    { etat: "disponible", texte: "Disponible en alternance dès septembre 2027" }
   ],
 
   /* ---------- Liens ---------- */
@@ -43,35 +43,32 @@ window.SITE = {
 
   /* ---------- Competences (sans niveaux de maitrise) ---------- */
   competences: [
-    { categorie: "Réseaux", items: [
-      "Configuration d'équipements Cisco", "VLAN, routage et commutation", "OSPF", "NAT et ACL",
-      "Tunnels GRE", "Architecture multi-VLAN", "Port-security, storm-control, DHCP snooping", "TACACS+"
-    ]},
-    { categorie: "Cybersécurité", items: [
-      "Pare-feu Stormshield SNS", "PKI et certificats (OpenSSL)", "Durcissement de services (SSH, TLS)",
-      "Reconnaissance réseau avec Nmap", "Tests d'attaque (Hydra, Metasploit, hping3)",
-      "Analyse de journaux et détection", "Hygiène informatique, recommandations ANSSI"
-    ]},
-    { categorie: "Systèmes", items: [
-      "Linux : Debian, Ubuntu", "Windows Server", "Active Directory (AD DS)", "DNS et DHCP",
-      "NFS et Samba", "Fail2ban, rsyslog", "Wazuh, Zabbix"
-    ]},
-    { categorie: "Programmation et outils", items: [
-      "Python", "Bash", "PHP", "MySQL / PDO", "Git et GitHub", "Cisco Packet Tracer", "Wireshark", "GNU Radio"
-    ]}
+    { categorie: "Sécurité offensive", items: ["Nmap", "Metasploit", "Hydra", "Burp Suite", "sslscan", "hping3", "Kali Linux"] },
+    { categorie: "Sécurité défensive", items: ["Wazuh", "Suricata", "Splunk", "Fail2ban", "Analyse de journaux", "Stormshield SNS", "PKI et TLS"] },
+    { categorie: "Réseaux", items: ["Cisco", "VLAN", "ACL", "OSPF", "NAT", "DHCP", "DNS", "TACACS+"] },
+    { categorie: "Systèmes", items: ["Linux", "Windows Server", "Active Directory", "Samba / NFS"] },
+    { categorie: "Développement", items: ["Python", "Bash", "PHP", "SQL", "Git"] }
   ],
 
   /* ---------- Projets ----------
-   * phare: true  -> mis en avant en grand sur l'accueil (un seul conseille)
-   * statut       -> "termine" ou "en-cours"
-   * missions     -> ce que vous avez fait personnellement (laisser [] si non precise)
-   * images       -> chemins dans assets/img/projets/ ; la galerie est masquee si vide
+   * L'ordre de la liste est l'ordre d'affichage.
+   * statut      -> "termine", "en-cours" ou "a-venir"
+   * type, annee -> affiches en haut de la carte (ex. "SAÉ 401", "2026")
+   * pointsCles  -> 2 ou 3 points courts affiches sur la carte
+   * dossier     -> PDF du dossier technique dans assets/docs/ ("" si aucun)
+   * github      -> lien du depot ("" si aucun)
+   * masque      -> true pour ne pas afficher le projet sur le site
+   * missions    -> ce que vous avez fait personnellement (laisser [] si non precise)
+   * difficultes -> difficultes rencontrees et solutions ([] si non precise)
    */
   projets: [
     {
       id: "sae-401",
-      phare: true,
-      titre: "Sécurisation du système d'information d'une agence",
+      type: "SAÉ 401",
+      annee: "2026",
+      dossier: "assets/docs/SAE401_Securisation_SI_agence.pdf",
+      pointsCles: ["Pare-feu Stormshield : filtrage par zones, NAT, Syslog", "Switch Cisco : port-security, storm-control, DHCP snooping", "Serveur Linux durci et supervision Wazuh"],
+      titre: "Audit offensif et durcissement d'un SI multi-zones",
       cadre: "SAÉ 401, en binôme avec Ali El Magri",
       periode: "Juin 2026",
       duree: "50 heures",
@@ -114,63 +111,29 @@ window.SITE = {
         "sslscan confirme que seuls TLS 1.2 et 1.3 restent actifs",
         "Une attaque de saturation de la table MAC ne touche plus qu'un seul port, coupé automatiquement"
       ],
+      difficultes: [
+        "Fail2ban ne détectait aucune tentative : les versions récentes d'OpenSSH journalisent sous sshd-session, il a fallu adapter le filtre (journalmatch)",
+        "Conflit de port entre une règle NAT et l'interface d'administration du Stormshield",
+        "Erreurs de chemins et de droits sur les certificats d'Apache",
+        "Directives en double dans sshd_config qui réactivaient l'authentification par mot de passe"
+      ],
       competencesAcquises: [
         "Concevoir une politique de filtrage par zones",
         "Durcir des services Linux en suivant les recommandations de l'ANSSI",
         "Valider une mesure de sécurité par un test plutôt que la supposer efficace",
         "Diagnostiquer des problèmes réels (journalisation Fail2ban, conflits de ports, chemins de certificats)"
       ],
-      images: [
-        { src: "assets/img/projets/sae401/topologie.jpg", legende: "Topologie de l'agence : LAN, DMZ et backbone derrière le pare-feu" },
-        { src: "assets/img/projets/sae401/stormshield-filtrage.jpg", legende: "Politique de filtrage explicite sur le Stormshield" },
-        { src: "assets/img/projets/sae401/sshd-config.jpg", legende: "Durcissement de la configuration SSH" },
-        { src: "assets/img/projets/sae401/fail2ban-bannissement.jpg", legende: "Fail2ban coupe la connexion après plusieurs échecs" },
-        { src: "assets/img/projets/sae401/mac-flooding.jpg", legende: "Table MAC saturée pendant l'attaque (15 355 entrées)" },
-        { src: "assets/img/projets/sae401/port-security.jpg", legende: "Port-security activé sur les ports du switch" },
-        { src: "assets/img/projets/sae401/sslscan.jpg", legende: "sslscan : seuls TLS 1.2 et 1.3 sont acceptés" },
-        { src: "assets/img/projets/sae401/wazuh-agents.jpg", legende: "Agents Wazuh actifs sur les serveurs Windows et Linux" }
-      ],
       note: "Projet réalisé en binôme : la partie Windows (Active Directory, DNS, DHCP, GPO) a été prise en charge par Ali El Magri.",
       github: ""
     },
 
     {
-      id: "wifi-eap-tls",
-      titre: "Réseau Wi-Fi sécurisé par certificats",
-      cadre: "SAÉ, 3ème année",
-      periode: "Depuis novembre 2026",
-      duree: "70 heures",
-      statut: "en-cours",
-      resume:
-        "Authentification Wi-Fi par certificats (EAP-TLS) avec FreeRADIUS.",
-      contexte:
-        "Le sujet demande de sécuriser un réseau Wi-Fi avec des certificats numériques, pour répondre aux exigences d'un environnement professionnel ou industriel.",
-      objectifs: [
-        "Empêcher les connexions non autorisées",
-        "Protéger les données échangées",
-        "Garantir l'identité des utilisateurs et des objets connectés"
-      ],
-      problematique:
-        "Comment remplacer un mot de passe Wi-Fi partagé par une authentification individuelle, révocable et résistante aux attaques ?",
-      technologies: ["EAP-TLS", "FreeRADIUS", "OpenSSL", "Raspberry Pi 4", "Linksys WRT54GL", "Point d'accès Cisco"],
-      missions: [],
-      architecture: {
-        texte: "Une autorité de certification OpenSSL et un serveur FreeRADIUS tournent sur un Raspberry Pi 4 ; le routeur Linksys WRT54GL joue le rôle d'authentificateur.",
-        points: [
-          "Configuration de base EAP-TLS validée et fonctionnelle",
-          "Étapes suivantes : VLAN dynamiques, objet connecté simulé par une machine Linux, tableau de couverture des exigences"
-        ]
-      },
-      resultats: [],
-      competencesAcquises: ["802.1X et EAP-TLS", "Gestion d'une autorité de certification", "Configuration d'un serveur RADIUS"],
-      images: [],
-      note: "Projet en cours : cette fiche sera complétée à la fin de la SAÉ.",
-      github: ""
-    },
-
-    {
       id: "sae-503",
-      titre: "Sécurisation et supervision avancée d'un SI",
+      type: "SAÉ 503",
+      annee: "2026",
+      dossier: "",
+      pointsCles: ["Wazuh pour la sécurité, Zabbix pour la disponibilité", "Responsable de la supervision et du serveur interne"],
+      titre: "Sécurisation et supervision d'un système d'information",
       cadre: "SAÉ 503, travail en équipe",
       periode: "Depuis septembre 2026",
       duree: "",
@@ -189,14 +152,17 @@ window.SITE = {
       architecture: null,
       resultats: [],
       competencesAcquises: [],
-      images: [],
       note: "Projet en cours : le serveur Active Directory et le serveur DMZ sont gérés par un autre membre de l'équipe.",
       github: ""
     },
 
     {
       id: "root-me-pro",
-      titre: "Root-Me PRO : challenges SOC et pentest",
+      type: "SAÉ 3.04",
+      annee: "2025",
+      dossier: "",
+      pointsCles: ["Détection d'AS-REP Roasting et de brute force dans des journaux", "Reconnaissance Active Directory", "Élévation de privilèges Linux"],
+      titre: "CTF et forensic sur Root-Me PRO",
       cadre: "SAÉ 3.04, en binôme avec Ali El Magri",
       periode: "BUT 2",
       duree: "",
@@ -229,14 +195,17 @@ window.SITE = {
         "Relier une observation à une vulnérabilité connue (CVE, CWE)",
         "Méthode de reconnaissance avant exploitation"
       ],
-      images: [],
       note: "Les solutions complètes et les flags ne sont volontairement pas publiés.",
       github: ""
     },
 
     {
       id: "parc-eolien",
-      titre: "Réseau multi-sites pour une entreprise de parcs éoliens",
+      type: "SAÉ 2.01",
+      annee: "2025",
+      dossier: "assets/docs/SAE201_Reseau_parcs_eoliens.pdf",
+      pointsCles: ["11 switchs, 5 routeurs, 5 serveurs", "Un VLAN par service, ACL, NAT/PAT", "Domaine Active Directory, profils itinérants"],
+      titre: "Infrastructure réseau multi-sites",
       cadre: "SAÉ 2.01, en binôme",
       periode: "BUT 1",
       duree: "",
@@ -260,13 +229,84 @@ window.SITE = {
       },
       resultats: [],
       competencesAcquises: ["Plan d'adressage multi-sites", "Segmentation par VLAN", "Mise en place d'un domaine Active Directory"],
-      images: [],
       note: "",
       github: ""
     },
 
     {
+      id: "supervision",
+      type: "TP R5.11",
+      annee: "2026",
+      dossier: "",
+      pointsCles: ["Telegraf, InfluxDB et Grafana", "Splunk : forwarders Windows et Linux, journaux du switch Cisco"],
+      titre: "Supervision et monitoring réseau",
+      cadre: "TP du module Supervision de la sécurité (R5.11)",
+      periode: "Septembre à octobre 2026",
+      duree: "",
+      statut: "termine",
+      resume: "Collecte de métriques et de journaux, tableaux de bord et alertes avec Grafana et Splunk.",
+      contexte: "Série de travaux pratiques sur la supervision de la sécurité, de la collecte des données jusqu'aux alertes.",
+      objectifs: ["Superviser un poste Windows depuis un serveur Linux", "Centraliser et analyser des journaux", "Construire des tableaux de bord et des alertes"],
+      technologies: ["Grafana", "InfluxDB", "Telegraf", "Splunk", "Debian", "Windows"],
+      missions: [],
+      architecture: {
+        texte: "Deux chaînes de supervision mises en place :",
+        points: [
+          "Telegraf sur un poste Windows, base InfluxDB et tableaux de bord Grafana (processeur, disque, mémoire) sur un serveur Linux",
+          "Splunk Enterprise sur Debian : ingestion de journaux, recherches SPL, rapports, tableaux de bord et alertes",
+          "Forwarders Splunk sur Windows et Linux, collecte des journaux d'un commutateur Cisco"
+        ]
+      },
+      resultats: [],
+      competencesAcquises: ["Choisir les métriques à surveiller", "Écrire des recherches SPL", "Concevoir un tableau de bord lisible"],
+      note: "",
+      github: ""
+    },
+
+    {
+      id: "wifi-eap-tls",
+      type: "SAÉ",
+      annee: "2026",
+      dossier: "",
+      pointsCles: ["Autorité de certification OpenSSL", "FreeRADIUS sur Raspberry Pi", "Prochaine étape : VLAN dynamiques"],
+      titre: "Réseau Wi-Fi sécurisé par certificats",
+      cadre: "SAÉ, 3ème année",
+      periode: "Depuis novembre 2026",
+      duree: "70 heures",
+      statut: "en-cours",
+      resume:
+        "Authentification Wi-Fi par certificats (EAP-TLS) avec FreeRADIUS.",
+      contexte:
+        "Le sujet demande de sécuriser un réseau Wi-Fi avec des certificats numériques, pour répondre aux exigences d'un environnement professionnel ou industriel.",
+      objectifs: [
+        "Empêcher les connexions non autorisées",
+        "Protéger les données échangées",
+        "Garantir l'identité des utilisateurs et des objets connectés"
+      ],
+      problematique:
+        "Comment remplacer un mot de passe Wi-Fi partagé par une authentification individuelle, révocable et résistante aux attaques ?",
+      technologies: ["EAP-TLS", "FreeRADIUS", "OpenSSL", "Raspberry Pi 4", "Linksys WRT54GL", "Point d'accès Cisco"],
+      missions: [],
+      architecture: {
+        texte: "Une autorité de certification OpenSSL et un serveur FreeRADIUS tournent sur un Raspberry Pi 4 ; le routeur Linksys WRT54GL joue le rôle d'authentificateur.",
+        points: [
+          "Configuration de base EAP-TLS validée et fonctionnelle",
+          "Étapes suivantes : VLAN dynamiques, objet connecté simulé par une machine Linux, tableau de couverture des exigences"
+        ]
+      },
+      resultats: [],
+      competencesAcquises: ["802.1X et EAP-TLS", "Gestion d'une autorité de certification", "Configuration d'un serveur RADIUS"],
+      note: "Projet en cours : cette fiche sera complétée à la fin de la SAÉ.",
+      github: ""
+    },
+
+    {
       id: "scanner-nmap",
+      masque: true,
+      type: "Projet BUT 1",
+      annee: "2025",
+      dossier: "assets/docs/Projet_BUT1_Surveillance_reseau_Nmap.pdf",
+      pointsCles: ["Scans nmap -sn, -sV et -O depuis une interface web", "Sessions PHP et export des résultats en CSV"],
       titre: "Application web de surveillance réseau avec Nmap",
       cadre: "Projet intégratif, BUT 1",
       periode: "BUT 1",
@@ -295,7 +335,6 @@ window.SITE = {
       },
       resultats: [],
       competencesAcquises: ["Options de scan Nmap", "Sessions PHP", "Export de données"],
-      images: [],
       note:
         "Avec le recul : les identifiants étaient écrits en dur et les paramètres transmis à Nmap n'étaient pas filtrés. " +
         "Aujourd'hui, je stockerais des mots de passe hachés et j'échapperais chaque argument avant de lancer une commande système.",

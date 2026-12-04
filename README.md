@@ -11,10 +11,10 @@ projet.html                Fiche détaillée d'un projet (projet.html?id=identif
 assets/js/content.js       TOUT LE CONTENU DU SITE : c'est le seul fichier à modifier au quotidien
 assets/js/main.js          Affichage du contenu (pas besoin d'y toucher)
 assets/css/style.css       Mise en forme ; couleurs et polices en haut du fichier
-assets/img/                Photo, favicon, image d'aperçu, schéma
-assets/img/projets/        Captures d'écran, un dossier par projet
+assets/img/                Favicon, image d'aperçu, illustration de l'accueil
+assets/docs/               Dossiers techniques des projets (PDF)
 assets/cv/                 Les deux CV en PDF
-assets/fonts/              Police IBM Plex (licence OFL)
+assets/fonts/              Police Inter (licence OFL)
 cv-src/                    Sources HTML des CV, pour les régénérer en PDF
 ```
 
@@ -35,9 +35,9 @@ Tout se trouve dans `assets/js/content.js`. Sur GitHub, ouvrir le fichier, cliqu
 
 - **Disponibilité** : liste `disponibilite`. Mettre `etat: "indisponible"` pour un point gris, ou supprimer la ligne.
 - **Ajouter un projet** : copier un bloc de la liste `projets`, changer son `id` (sans espace ni accent) et son contenu. Les champs vides (`""` ou `[]`) ne s'affichent pas.
-- **Captures d'écran** : déposer les images dans `assets/img/projets/nom-du-projet/`, puis les ajouter dans `images` avec une légende.
+- **Dossier technique** : déposer le PDF dans `assets/docs/`, puis indiquer son chemin dans le champ `dossier` du projet. Ne jamais publier un rapport contenant des mots de passe ou des flags.
+- **Ordre des cartes** : l'ordre de la liste `projets` est l'ordre d'affichage ; la deuxième carte est la plus large.
 - **Certification obtenue** : changer `type` et ajouter le lien de vérification (par exemple Credly) dans `lien`. N'utiliser le type « Certification » qu'avec un justificatif officiel.
-- **Changer de photo** : remplacer `assets/img/profil.jpg` (image carrée, 600 x 600 pixels conseillés).
 - **Mettre à jour un CV** : remplacer le PDF dans `assets/cv/` en gardant le même nom de fichier.
 
 ## Activer le formulaire de contact (facultatif)
