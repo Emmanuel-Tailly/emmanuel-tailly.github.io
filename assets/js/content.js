@@ -331,6 +331,46 @@ window.SITE = {
     },
 
     {
+      id: "wifi-controleur",
+      image: { src: "https://images.pexels.com/photos/29711663/pexels-photo-29711663/free-photo-of-equipement-de-reseau-sans-fil-routeur-domestique.jpeg?auto=compress&cs=tinysrgb&w=800", auteur: "Jakub Zerdzicki", site: "Pexels", lien: "https://www.pexels.com/fr-fr/photo/equipement-de-reseau-sans-fil-routeur-domestique-29711663/" },
+      type: "TP R5.01",
+      annee: "2026",
+      dossier: "assets/docs/R501_TP4_Controleur_WiFi.pdf",
+      pointsCles: ["Contrôleur UniFi et deux points d'accès adoptés", "VLAN administration et invité, SSID associés", "Portail captif et authentification RADIUS (WPA2-Enterprise)"],
+      titre: "Architecture Wi-Fi d'entreprise avec contrôleur",
+      cadre: "TP du module R5.01, en binôme avec Ali El Magri",
+      periode: "Novembre 2026",
+      duree: "",
+      statut: "termine",
+      resume: "Déploiement d'un Wi-Fi d'entreprise centralisé : points d'accès gérés par un contrôleur, réseau segmenté en VLAN, portail captif pour les invités et RADIUS pour l'administration.",
+      contexte: "Mise en place sur matériel réel d'une architecture Wi-Fi d'entreprise avec un contrôleur Ubiquiti UniFi Dream Machine, deux points d'accès U6 LR répartis dans deux salles et un commutateur Cisco.",
+      objectifs: ["Gérer plusieurs points d'accès depuis un contrôleur central", "Séparer administration et invités dans des VLAN distincts", "Sécuriser l'accès : portail captif pour les invités, RADIUS pour l'administration"],
+      technologies: ["UniFi Dream Machine", "Points d'accès U6 LR", "Cisco IOS", "VLAN 802.1Q", "WPA2-Enterprise", "RADIUS", "Portail captif"],
+      missions: [
+        "Adoption des deux points d'accès par le contrôleur, câblage entre deux salles et vérification de la topologie",
+        "Création des VLAN 10 (administration) et 20 (invité) sur le contrôleur et sur le commutateur Cisco (ports trunk et access)",
+        "Isolation du VLAN invité : accès à Internet, mais plus aucun accès aux réseaux internes",
+        "Deux SSID associés aux VLAN : portail captif pour les invités, WPA2-Enterprise avec le RADIUS intégré pour l'administration"
+      ],
+      architecture: {
+        texte: "Contrôleur UniFi relié à Internet, deux points d'accès et un commutateur Cisco :",
+        points: [
+          "Canaux 6 et 11 en 2,4 GHz, qui ne se chevauchent pas, pour éviter les interférences entre les deux points d'accès",
+          "VLAN 10 administration et VLAN 20 invité, chacun avec sa passerelle et son DHCP sur le contrôleur",
+          "SSID WiFi_administration (802.1X) et WiFi_invite (portail captif)"
+        ]
+      },
+      difficultes: ["La partie RADIUS externe (FreeRADIUS sur Raspberry Pi) a été commencée mais pas terminée pendant la séance"],
+      resultats: [
+        "Clients Windows, Android, iPhone et Linux connectés et visibles dans la topologie",
+        "Authentification 802.1X réussie sur un client Linux avec le compte RADIUS créé"
+      ],
+      competencesAcquises: ["Déployer un Wi-Fi d'entreprise centralisé", "Segmenter un réseau sans fil par VLAN", "Mettre en place une authentification 802.1X"],
+      note: "Les mots de passe du matériel présents dans l'énoncé ont été masqués dans le compte rendu publié.",
+      github: ""
+    },
+
+    {
       id: "wifi-eap-tls",
       image: { src: "https://images.unsplash.com/photo-1670235727895-3dc64cbc2418?w=800&q=70&auto=format&fit=crop&crop=right", auteur: "yasara hansani", site: "Unsplash", lien: "https://unsplash.com/fr/photos/Y81s6NPBRC8" },
       type: "SAÉ",
