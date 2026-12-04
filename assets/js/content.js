@@ -56,6 +56,7 @@ window.SITE = {
    * type, annee -> affiches en haut de la carte (ex. "SAÉ 401", "2026")
    * pointsCles  -> 2 ou 3 points courts affiches sur la carte
    * dossier     -> PDF du dossier technique dans assets/docs/ ("" si aucun)
+   * documents   -> plusieurs PDF : [{ titre, fichier }] (facultatif)
    * github      -> lien du depot ("" si aucun)
    * masque      -> true pour ne pas afficher le projet sur le site
    * image       -> photo de la carte (Unsplash ou Pexels) et son credit ; omettre pour aucune image
@@ -126,6 +127,48 @@ window.SITE = {
         "Diagnostiquer des problèmes réels (journalisation Fail2ban, conflits de ports, chemins de certificats)"
       ],
       note: "Projet réalisé en binôme : la partie Windows (Active Directory, DNS, DHCP, GPO) a été prise en charge par Ali El Magri.",
+      github: ""
+    },
+
+    {
+      id: "audit-windows",
+      image: { src: "https://images.pexels.com/photos/5483248/pexels-photo-5483248.jpeg?auto=compress&cs=tinysrgb&w=800", auteur: "cottonbro studio", site: "Pexels", lien: "https://www.pexels.com/fr-fr/photo/ordinateur-portable-texte-ecran-nature-morte-5483248/" },
+      type: "TP R5.10",
+      annee: "2026",
+      dossier: "assets/docs/R510_Audit_poste_Windows.pdf",
+      pointsCles: ["Malware caché sous un faux nom Microsoft démasqué", "Comptes, droits NTFS, journalisation et correctifs audités", "Plan de correction priorisé de P1 à P5"],
+      titre: "Audit de sécurité d'un poste Windows",
+      cadre: "TP du module Audits de sécurité (R5.10), individuel",
+      periode: "Novembre 2026",
+      duree: "",
+      statut: "termine",
+      resume: "Audit d'un poste de secrétariat médical volontairement infecté, comparé aux recommandations de l'ANSSI, avec plan de correction priorisé.",
+      contexte: "Le poste audité est celui de la secrétaire d'un cabinet médical. Il contient les dossiers des patients. La machine fournie est volontairement compromise : le but est de trouver ce qui ne va pas.",
+      objectifs: ["Vérifier le niveau de sécurité du poste et proposer un durcissement", "Vérifier que le poste n'est pas infecté", "Comparer la configuration aux recommandations de l'ANSSI"],
+      technologies: ["Windows 10", "Process Explorer", "Autoruns", "PowerShell", "secedit", "auditpol", "icacls", "netstat", "BCDEdit"],
+      missions: [
+        "Audit de huit points de contrôle : démarrage, processus et services, programmes au démarrage, comptes, sécurité du système, droits NTFS, journalisation, correctifs et filtrage réseau",
+        "Analyse des processus (signatures numériques) et des programmes lancés au démarrage pour isoler les éléments non signés",
+        "Analyse détaillée du service suspect : compte d'exécution, fichier, éditeur déclaré",
+        "Recherche et installation des mises à jour manquantes, puis rédaction d'un plan de correction priorisé"
+      ],
+      architecture: {
+        texte: "Principaux constats :",
+        points: [
+          "Service malveillant osrss : démarrage automatique, droits LocalSystem, fichier caché dans system32 et éditeur Microsoft usurpé",
+          "Presque tous les comptes sont administrateurs, et le compte d'un ancien stagiaire est toujours actif",
+          "Aucune règle de mot de passe (longueur minimale 0, pas de verrouillage)",
+          "Dossiers des patients modifiables par tout utilisateur connecté",
+          "Aucun audit activé, et des correctifs datant de 2016"
+        ]
+      },
+      difficultes: [],
+      resultats: [
+        "Malware identifié et plan d'action rédigé : suppression du service, nettoyage des comptes, restriction des dossiers patients, activation de la journalisation, mises à jour",
+        "Priorités classées de P1 (malware et comptes) à P5 (séquence de démarrage, sans anomalie)"
+      ],
+      competencesAcquises: ["Méthode d'audit d'un poste Windows", "Repérer un logiciel malveillant qui imite un composant système", "Hiérarchiser des risques pour un décideur"],
+      note: "",
       github: ""
     },
 
@@ -244,27 +287,45 @@ window.SITE = {
       type: "TP R5.11",
       annee: "2026",
       dossier: "",
-      pointsCles: ["Telegraf, InfluxDB et Grafana", "Splunk : forwarders Windows et Linux, journaux du switch Cisco"],
+      documents: [
+        { titre: "Compte rendu Splunk (PDF)", fichier: "assets/docs/R511_TP2-TP3_Splunk.pdf" },
+        { titre: "Compte rendu Grafana (PDF)", fichier: "assets/docs/R511_TP1_Grafana.pdf" }
+      ],
+      pointsCles: ["Force brute SSH repérée dans les journaux avec Splunk", "Tableaux de bord Grafana avec seuils d'alerte", "Alerte Splunk sur les échecs de connexion"],
       titre: "Supervision et monitoring réseau",
-      cadre: "TP du module Supervision de la sécurité (R5.11)",
+      cadre: "TP du module Supervision de la sécurité (R5.11) ; TP Grafana en binôme avec Ali El Magri",
       periode: "Septembre à octobre 2026",
       duree: "",
       statut: "termine",
-      resume: "Collecte de métriques et de journaux, tableaux de bord et alertes avec Grafana et Splunk.",
-      contexte: "Série de travaux pratiques sur la supervision de la sécurité, de la collecte des données jusqu'aux alertes.",
-      objectifs: ["Superviser un poste Windows depuis un serveur Linux", "Centraliser et analyser des journaux", "Construire des tableaux de bord et des alertes"],
-      technologies: ["Grafana", "InfluxDB", "Telegraf", "Splunk", "Debian", "Windows"],
-      missions: [],
+      resume: "Collecte de métriques et de journaux, recherches, tableaux de bord et alertes avec Splunk et Grafana.",
+      contexte: "Série de travaux pratiques sur la supervision de la sécurité : on ne détecte pas un incident qu'on ne surveille pas. Deux outils complémentaires ont été mis en place, Splunk pour l'analyse des journaux et Grafana pour les métriques de performance.",
+      objectifs: ["Centraliser et analyser des journaux pour repérer des comportements suspects", "Superviser les performances d'un poste Windows depuis un serveur Linux", "Construire des tableaux de bord lisibles et des alertes"],
+      technologies: ["Splunk", "SPL", "Grafana", "InfluxDB", "Telegraf", "Linux", "Windows", "PowerShell"],
+      missions: [
+        "Installation de Splunk Enterprise sur Linux, gestion de la licence et création d'un utilisateur au rôle limité",
+        "Ingestion de trois sources (serveur web, authentification SSH, base de données) et recherches SPL : fields, table, top, rare, stats",
+        "Rapports, tableau de bord, pivots, enrichissement par lookup et alerte planifiée sur les échecs de connexion",
+        "En binôme : chaîne Telegraf, InfluxDB et Grafana ; agent Telegraf sur Windows (processeur, disque, mémoire) et trois tableaux de bord avec seuils de couleur"
+      ],
       architecture: {
-        texte: "Deux chaînes de supervision mises en place :",
+        texte: "Deux chaînes de supervision :",
         points: [
-          "Telegraf sur un poste Windows, base InfluxDB et tableaux de bord Grafana (processeur, disque, mémoire) sur un serveur Linux",
-          "Splunk Enterprise sur Debian : ingestion de journaux, recherches SPL, rapports, tableaux de bord et alertes",
-          "Forwarders Splunk sur Windows et Linux, collecte des journaux d'un commutateur Cisco"
+          "Splunk Enterprise sur une machine Linux, alimenté par des journaux web, SSH et base de données",
+          "Telegraf sur une station Windows, base InfluxDB et Grafana sur un serveur Linux, sur un réseau de supervision séparé"
         ]
       },
-      resultats: [],
-      competencesAcquises: ["Choisir les métriques à surveiller", "Écrire des recherches SPL", "Concevoir un tableau de bord lisible"],
+      difficultes: [
+        "Faux positifs dans les recherches : le terme 22 sans guillemets correspondait aussi à l'heure des événements ; la recherche exacte \"port 22\" les élimine",
+        "Synchronisation des horloges (NTP, fuseau) entre serveur et station, indispensable pour aligner les séries temporelles dans InfluxDB",
+        "Conversion des unités : le compteur de latence disque renvoie des secondes, converties en millisecondes pour appliquer les seuils"
+      ],
+      resultats: [
+        "Attaque par force brute SSH identifiée : 78 tentatives en une heure depuis une même adresse, sur des comptes différents",
+        "Adresse cumulant 200 accès refusés (erreur 403), très au-dessus des autres",
+        "Fichier sensible passwords.pdf repéré parmi les fichiers les moins consultés",
+        "Tableaux de bord Grafana colorés selon les seuils : processeur à 80 et 90 %, latence disque à 15 et 26 ms"
+      ],
+      competencesAcquises: ["Écrire des recherches SPL ciblées", "Interpréter des journaux pour repérer une attaque", "Choisir le bon type de visualisation pour chaque métrique"],
       note: "",
       github: ""
     },

@@ -172,6 +172,9 @@
     var archi = p.architecture ? "<p>" + esc(p.architecture.texte) + "</p>" + liste(p.architecture.points) : "";
     var liensFiche = [];
     if (p.dossier) liensFiche.push('<a class="bouton principal" href="' + esc(p.dossier) + '" target="_blank" rel="noopener">' + ICONE_TELECHARGER + "Dossier technique (PDF)</a>");
+    (p.documents || []).forEach(function (d, i) {
+      liensFiche.push('<a class="bouton' + (i === 0 && !p.dossier ? " principal" : "") + '" href="' + esc(d.fichier) + '" target="_blank" rel="noopener">' + ICONE_TELECHARGER + esc(d.titre) + "</a>");
+    });
     if (p.github) liensFiche.push('<a class="bouton" href="' + esc(p.github) + '" target="_blank" rel="noopener">Dépôt GitHub</a>');
 
     $("fiche").innerHTML =
